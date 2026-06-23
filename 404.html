@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Page Not Found | STACKLY</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        .error-404-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            padding: 40px 20px;
+        }
+
+        .error-404-content {
+            text-align: center;
+            max-width: 800px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .error-404-number {
+            font-size: clamp(80px, 15vw, 250px);
+            font-weight: 900;
+            background: linear-gradient(135deg, #e50914 0%, #ff6b6b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 20px;
+            animation: slideInDown 0.8s ease-out;
+        }
+
+        .error-404-title {
+            font-size: clamp(24px, 5vw, 48px);
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 15px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .error-404-subtitle {
+            font-size: clamp(14px, 3vw, 18px);
+            color: #aaa;
+            margin-bottom: 40px;
+            line-height: 1.6;
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+        }
+
+        .error-404-icon {
+            font-size: 80px;
+            margin-bottom: 30px;
+            animation: bounce 2s infinite;
+        }
+
+        .error-404-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 14px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #e50914 0%, #ff6b6b 100%);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(229, 9, 20, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(229, 9, 20, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: 2px solid rgba(229, 9, 20, 0.5);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(229, 9, 20, 0.1);
+            border-color: rgba(229, 9, 20, 1);
+        }
+
+        .error-404-suggestions {
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(229, 9, 20, 0.2);
+            animation: fadeInUp 0.8s ease-out 0.5s both;
+        }
+
+        .suggestions-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+
+        .suggestions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            text-align: left;
+        }
+
+        .suggestion-item {
+            padding: 15px;
+            background: rgba(229, 9, 20, 0.05);
+            border: 1px solid rgba(229, 9, 20, 0.2);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .suggestion-item:hover {
+            background: rgba(229, 9, 20, 0.1);
+            border-color: rgba(229, 9, 20, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .suggestion-item a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .suggestion-item a::before {
+            content: '→';
+            color: #e50914;
+            font-size: 18px;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .error-404-container {
+                padding: 20px;
+            }
+
+            .error-404-number {
+                font-size: 100px;
+            }
+
+            .error-404-buttons {
+                gap: 10px;
+            }
+
+            .btn-primary, .btn-secondary {
+                padding: 12px 30px;
+                font-size: 14px;
+            }
+
+            .suggestions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo-wrapper">
+                <div class="nav-logo">
+                    <a href="index.html">
+                        <img src="logo.webp" alt="STACKLY Logo" class="logo-img">
+                    </a>
+                </div>
+            </div>
+            
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link" data-section="home">Home</a>
+                <a href="#" class="nav-link" data-section="shows">TV Shows</a>
+                <a href="#" class="nav-link" data-section="movies">Movies</a>
+                <a href="#" class="nav-link" data-section="popular">New & Popular</a>
+                <a href="#" class="nav-link" data-section="mylist">My List</a>
+                <div class="nav-link-underline"></div>
+            </div>
+            
+            <div class="nav-actions">
+                <div class="nav-search">
+                    <input type="text" class="search-input" placeholder="Search..." id="navSearch">
+                    <button class="search-btn" aria-label="Search">🔍</button>
+                </div>
+                
+                <select class="language-selector">
+                    <option value="en">English</option>
+                    <option value="hi">हिन्दी</option>
+                </select>
+                
+                <button class="signin-btn">Sign In</button>
+            </div>
+            
+            <!-- Hamburger Menu -->
+            <button class="hamburger-menu" id="hamburger-menu" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Overlay -->
+    <div class="mobile-nav-overlay" id="mobile-nav-overlay">
+        <div class="mobile-nav-content">
+            <div class="mobile-nav-header">
+                <h3>Menu</h3>
+                <button class="close-btn" id="close-menu" aria-label="Close menu">✕</button>
+            </div>
+            <nav class="mobile-nav-menu">
+                <a href="index.html" class="mobile-nav-link">Home</a>
+                <a href="#" class="mobile-nav-link">TV Shows</a>
+                <a href="#" class="mobile-nav-link">Movies</a>
+                <a href="#" class="mobile-nav-link">New & Popular</a>
+                <a href="#" class="mobile-nav-link">My List</a>
+            </nav>
+            <div class="mobile-nav-footer">
+                <select class="mobile-language-selector">
+                    <option value="en">English</option>
+                    <option value="hi">हिन्दी</option>
+                </select>
+                <button class="mobile-signin-btn">Sign In</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 404 Error Page -->
+    <div class="error-404-container">
+        <div class="error-404-content">
+            <div class="error-404-icon">🎬</div>
+            
+            <div class="error-404-number">404</div>
+            
+            <h1 class="error-404-title">Page Not Found</h1>
+            
+            <p class="error-404-subtitle">
+                Oops! It seems like you've wandered into the deleted scenes section.<br>
+                The page you're looking for doesn't exist or has been moved.
+            </p>
+            
+            <div class="error-404-buttons">
+                <a href="index.html" class="btn-primary">Back to Home</a>
+                <button class="btn-secondary" onclick="window.history.back()">Go Back</button>
+            </div>
+            
+            <div class="error-404-suggestions">
+                <p class="suggestions-title">Here's what you can do:</p>
+                <div class="suggestions-grid">
+                    <div class="suggestion-item">
+                        <a href="index.html">Return to Homepage</a>
+                    </div>
+                    <div class="suggestion-item">
+                        <a href="#" onclick="document.getElementById('navSearch').focus(); return false;">Search for Content</a>
+                    </div>
+                    <div class="suggestion-item">
+                        <a href="#" data-section="shows">Browse TV Shows</a>
+                    </div>
+                    <div class="suggestion-item">
+                        <a href="#" data-section="movies">Browse Movies</a>
+                    </div>
+                    <div class="suggestion-item">
+                        <a href="#" data-section="popular">New & Popular</a>
+                    </div>
+                    <div class="suggestion-item">
+                        <a href="#" data-section="mylist">My List</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" style="margin-top: 60px;">
+        <div class="footer-wrapper">
+            <!-- Newsletter Section -->
+            <div class="footer-newsletter">
+                <div class="newsletter-content">
+                    <h3>Stay Updated</h3>
+                    <p>Subscribe to get the latest shows and movies delivered to your inbox</p>
+                    <form class="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
+                        <input type="email" placeholder="Enter your email" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Main Footer Content -->
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About STACKLY</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Do Not Sell</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Platforms</h4>
+                    <ul>
+                        <li><a href="#">Web</a></li>
+                        <li><a href="#">iOS App</a></li>
+                        <li><a href="#">Android App</a></li>
+                        <li><a href="#">Smart TV</a></li>
+                        <li><a href="#">Chromecast</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <span>f</span>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Twitter">
+                            <span>𝕏</span>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <span>📷</span>
+                        </a>
+                        <a href="#" class="social-link" aria-label="YouTube">
+                            <span>▶</span>
+                        </a>
+                        <a href="#" class="social-link" aria-label="LinkedIn">
+                            <span>in</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2024 STACKLY. All rights reserved. | Made with ❤️ for streaming lovers</p>
+                    <div class="footer-bottom-links">
+                        <a href="#">Privacy Settings</a>
+                        <span class="divider">•</span>
+                        <a href="#">Cookie Settings</a>
+                        <span class="divider">•</span>
+                        <a href="#">Feedback</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <style>
+        /* Enhanced Footer Styles */
+        .footer {
+            background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.8) 50%, #000 100%);
+            border-top: 1px solid rgba(229, 9, 20, 0.2);
+            padding: 60px 0 30px;
+            margin-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(229, 9, 20, 0.5), transparent);
+            pointer-events: none;
+        }
+
+        .footer-wrapper {
+            max-width: 1920px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        /* Newsletter Section */
+        .footer-newsletter {
+            margin-bottom: 60px;
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(229, 9, 20, 0.1) 0%, rgba(255, 107, 107, 0.05) 100%);
+            border: 1px solid rgba(229, 9, 20, 0.2);
+            border-radius: 12px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .newsletter-content {
+            text-align: center;
+        }
+
+        .newsletter-content h3 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #fff 0%, #e50914 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .newsletter-content p {
+            font-size: 14px;
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+            max-width: 500px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            min-width: 250px;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(229, 9, 20, 0.3);
+            border-radius: 6px;
+            color: #fff;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-form input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .newsletter-form input:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(229, 9, 20, 0.6);
+            box-shadow: 0 0 15px rgba(229, 9, 20, 0.2);
+            outline: none;
+        }
+
+        .newsletter-form button {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #e50914 0%, #ff6b6b 100%);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 4px 15px rgba(229, 9, 20, 0.3);
+        }
+
+        .newsletter-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(229, 9, 20, 0.5);
+        }
+
+        /* Footer Content Grid */
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+        }
+
+        .footer-section h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, #e50914, transparent);
+        }
+
+        .footer-section ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-section a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 13px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .footer-section a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #e50914;
+            transition: width 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #e50914;
+        }
+
+        .footer-section a:hover::before {
+            width: 100%;
+        }
+
+        /* Social Links */
+        .social-links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(229, 9, 20, 0.1);
+            border: 1px solid rgba(229, 9, 20, 0.3);
+            border-radius: 50%;
+            color: #e50914;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .social-link:hover {
+            background: rgba(229, 9, 20, 0.3);
+            border-color: rgba(229, 9, 20, 0.6);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(229, 9, 20, 0.3);
+        }
+
+        .social-link:hover::before {
+            left: 100%;
+        }
+
+        /* Footer Bottom */
+        .footer-bottom {
+            padding-top: 30px;
+            border-top: 1px solid rgba(229, 9, 20, 0.2);
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .footer-bottom-content {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+            text-align: center;
+        }
+
+        .footer-bottom-content p {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            font-size: 12px;
+        }
+
+        .footer-bottom-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-bottom-links a:hover {
+            color: #e50914;
+        }
+
+        .divider {
+            color: rgba(229, 9, 20, 0.3);
+        }
+
+        /* Footer Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .footer {
+                padding: 40px 0 20px;
+                margin-top: 60px;
+            }
+
+            .footer-newsletter {
+                padding: 30px 20px;
+                margin-bottom: 40px;
+            }
+
+            .newsletter-content h3 {
+                font-size: 20px;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-form input {
+                min-width: unset;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+                margin-bottom: 30px;
+            }
+
+            .footer-bottom-content {
+                gap: 10px;
+            }
+
+            .footer-bottom-links {
+                gap: 10px;
+                font-size: 11px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .social-link {
+                width: 40px;
+                height: 40px;
+                font-size: 12px;
+            }
+
+            .newsletter-content h3 {
+                font-size: 18px;
+            }
+
+            .newsletter-content p {
+                font-size: 12px;
+            }
+        }
+    </style>
+
+    <script>
+        // Newsletter subscription handler
+        function handleNewsletterSubmit(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input[type="email"]').value;
+            showNotification(`Thanks for subscribing with ${email}!`);
+            event.target.reset();
+        }
+    </script>
+
+    <script src="script.js"></script>
+</body>
+</html>

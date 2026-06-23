@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix India - Watch TV Shows Online, Watch Movies Online</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-logo">
+                <img src="logo.webp" alt="Logo">
+                <div class="logo-glow"></div>
+            </div>
+            <div class="spinner">
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+            </div>
+            <div class="spinner-text">Loading...</div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo-wrapper">
+                <div class="nav-logo">
+    <a href="index.html">
+        <img src="logo.webp" alt="STACKLY Logo" class="logo-img">
+    </a>
+</div>
+            </div>
+            
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link active" data-section="home">Home</a>
+                <a href="404.html" class="nav-link" data-section="shows">TV Shows</a>
+                <a href="404.html" class="nav-link" data-section="movies">Movies</a>
+                <a href="404.html" class="nav-link" data-section="popular">New & Popular</a>
+                <a href="404.html" class="nav-link" data-section="mylist">My List</a>
+                <div class="nav-link-underline"></div>
+            </div>
+            
+            <div class="nav-actions">
+                <div class="nav-search">
+                    <input type="text" class="search-input" placeholder="Search..." id="navSearch">
+                    <button class="search-btn" aria-label="Search">🔍</button>
+                </div>
+                
+                <select class="language-selector">
+                    <option value="en">English</option>
+                    <option value="hi">हिन्दी</option>
+                </select>
+                
+                <a href="signin.html" class="signin-btn">Sign In</a>
+            </div>
+            
+            <!-- Hamburger Menu -->
+            <button class="hamburger-menu" id="hamburger-menu" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Overlay -->
+    <div class="mobile-nav-overlay" id="mobile-nav-overlay">
+        <div class="mobile-nav-content">
+            <div class="mobile-nav-header">
+                <h3>Menu</h3>
+                <button class="close-btn" id="close-menu" aria-label="Close menu">✕</button>
+            </div>
+            <nav class="mobile-nav-menu">
+                <a href="index.html" class="mobile-nav-link active">Home</a>
+                <a href="404.html" class="mobile-nav-link">TV Shows</a>
+                <a href="404.html" class="mobile-nav-link">Movies</a>
+                <a href="404.html" class="mobile-nav-link">New & Popular</a>
+                <a href="404.html" class="mobile-nav-link">My List</a>
+            </nav>
+            <div class="mobile-nav-footer">
+                <select class="mobile-language-selector">
+                    <option value="en">English</option>
+                    <option value="hi">हिन्दी</option>
+                </select>
+                <!-- <a href="signin.html" class="mobile-signin-btn">Sign In</a> -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Slider -->
+    <div class="hero-slider-container" data-animate>
+        <div class="hero-slider" id="heroSlider">
+            <div class="hero-slide" style="background-image: url('https://image.tmdb.org/t/p/original/6DrHO1jr3qVrViUO6s6kFiAGM7.jpg')">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="hero-slide" style="background-image: url('https://image.tmdb.org/t/p/original/qJ2tW6WMUDux911r6m7haRef0WH.jpg')">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="hero-slide" style="background-image: url('https://image.tmdb.org/t/p/original/rAiYTfKGqDCRIIqo664sY9XZIvQ.jpg')">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="hero-slide" style="background-image: url('https://image.tmdb.org/t/p/original/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg')">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="hero-slide" style="background-image: url('https://image.tmdb.org/t/p/original/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg')">
+                <div class="hero-overlay"></div>
+            </div>
+        </div>
+        
+        <!-- Slider Controls -->
+        <div class="hero-controls">
+            <button class="hero-control-btn prev" id="heroPrev" aria-label="Previous slide">❮</button>
+            <button class="hero-control-btn next" id="heroNext" aria-label="Next slide">❯</button>
+        </div>
+        
+        <!-- Slider Indicators -->
+        <div class="hero-indicators" id="heroIndicators"></div>
+
+        <div class="hero-container">
+            <main class="hero-content" data-animate>
+                <h1>Unlimited movies, TV shows and more</h1>
+                <h3>Starts at ₹149. Cancel anytime.</h3>
+                <p>Ready to watch? Enter your email to create or restart your membership.</p>
+                
+                <form class="email-form">
+                    <div class="input-group">
+                        <input type="email" placeholder=" " id="email" required>
+                        <label for="email">Email address</label>
+                    </div>
+                    <button type="submit" class="get-started-btn">Get Started &gt;</button>
+                </form>
+            </main>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <section class="feature-section" data-animate>
+        <div class="feature-text" data-animate>
+            <h2>Enjoy on your TV</h2>
+            <p>Watch on smart TVs, PlayStation, Xbox, Chromecast, Apple TV, Blu-ray players and more.</p>
+        </div>
+        <div class="feature-img">
+            <img src="https://image.tmdb.org/t/p/w780/1gUZnLXWVeJ0r5rWMkHpkTDMhv4.jpg" alt="TV Feature" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1522869635100-ce0c7e94cd78?w=500&q=80'">
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="feature-section reverse" data-animate>
+        <div class="feature-img" data-animate>
+            <img src="https://image.tmdb.org/t/p/w780/6LCqswV5VxdqnB0c6JvVqFdCbT3.jpg" alt="Mobile Download" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1491567976051-7e573182dcb8?w=500&q=80'">
+        </div>
+        <div class="feature-text">
+            <h2>Download your shows to watch offline</h2>
+            <p>Save your favourites easily and always have something to watch.</p>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="faq-section" data-animate>
+        <h2>Frequently Asked Questions</h2>
+        <ul class="faq-list">
+            <li>
+                <button class="faq-question">What is Netflix? <span>+</span></button>
+                <div class="faq-answer"><p>Netflix is a streaming service that offers a wide variety of award-winning TV shows, movies, anime, documentaries and more.</p></div>
+            </li>
+            <li>
+                <button class="faq-question">How much does Netflix cost? <span>+</span></button>
+                <div class="faq-answer"><p>Watch Netflix on your smartphone, tablet, Smart TV, laptop, or streaming device, all for one fixed monthly fee. Plans range from ₹149 to ₹649 a month. No extra costs, no contracts.</p></div>
+            </li>
+            <li>
+                <button class="faq-question">Where can I watch? <span>+</span></button>
+                <div class="faq-answer"><p>Watch anywhere, anytime. Sign in with your Netflix account to watch instantly on the web at netflix.com from your personal computer or on any internet-connected device.</p></div>
+            </li>
+        </ul>
+        <p>Ready to watch? Enter your email to create or restart your membership.</p>
+        <form class="email-form bottom-form">
+            <div class="input-group">
+                <input type="email" placeholder=" " id="email2" required>
+                <label for="email2">Email address</label>
+            </div>
+            <button type="submit" class="get-started-btn">Get Started &gt;</button>
+        </form>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Trending Section -->
+    <section class="content-section" data-animate>
+    <h2 class="section-title">🎬 Hollywood Blockbusters</h2>
+
+    <div class="content-grid">
+
+        <div class="content-card">
+            <img src="https://image.tmdb.org/t/p/w500/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg" alt="Avengers Endgame" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500&q=80'">
+            <p>Avengers: Endgame</p>
+        </div>
+
+        <div class="content-card">
+            <img src="https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg" alt="The Dark Knight" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=500&q=80'">
+            <p>The Dark Knight</p>
+        </div>
+
+        <div class="content-card">
+            <img src="https://image.tmdb.org/t/p/w500/6DrHO1jr3qVrViUO6s6kFiAGM7.jpg" alt="Avatar" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=500&q=80'">
+            <p>Avatar</p>
+        </div>
+
+        <div class="content-card">
+            <img src="https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg" alt="Interstellar" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=500&q=80'">
+            <p>Interstellar</p>
+        </div>
+
+        <div class="content-card">
+            <img src="https://image.tmdb.org/t/p/w500/rAiYTfKGqDCRIIqo664sY9XZIvQ.jpg" alt="Inception" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=500&q=80'">
+            <p>Inception</p>
+        </div>
+
+        <div class="content-card">
+            <img src="https://image.tmdb.org/t/p/w500/kOVEVeg59E0wsnXmF9nrh6OmWII.jpg" alt="John Wick" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1513106580091-1d82408b8cd6?w=500&q=80'">
+            <p>John Wick</p>
+        </div>
+
+        <div class="content-card">
+            <img src="https://image.tmdb.org/t/p/w500/8UlWHLMpgZm9bx6QYh0NFoq67TZ.jpg" alt="Wonder Woman" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=500&q=80'">
+            <p>Wonder Woman</p>
+        </div>
+
+        <div class="content-card">
+            <img src="https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg" alt="The Lord of the Rings" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500&q=80'">
+            <p>The Lord of the Rings</p>
+        </div>
+
+        <div class="content-card">
+    <img src="https://upload.wikimedia.org/wikipedia/en/0/00/Spider-Man_No_Way_Home_poster.jpg"
+         alt="Spider-Man No Way Home">
+    <p>Spider-Man: No Way Home</p>
+</div>
+
+<div class="content-card">
+    <img src="https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg" alt="Top Gun Maverick">
+    <p>Top Gun: Maverick</p>
+</div>
+
+    </div>
+</section>
+
+    <div class="divider"></div>
+
+
+
+    <section class="trending-section" data-animate>
+    <div class="container">
+        <h2 class="section-title" data-animate>Trending Now</h2>
+
+        <div class="trending-slider">
+
+            <div class="movie-card">
+                <span class="rank">1</span>
+                <img src="https://image.tmdb.org/t/p/w500/6DrHO1jr3qVrViUO6s6kFiAGM7.jpg" alt="Avatar" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500&q=80'">
+            </div>
+
+            <div class="movie-card">
+                <span class="rank">2</span>
+                <img src="https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg" alt="The Dark Knight" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=500&q=80'">
+            </div>
+
+            <div class="movie-card">
+                <span class="rank">3</span>
+                <img src="https://image.tmdb.org/t/p/w500/rAiYTfKGqDCRIIqo664sY9XZIvQ.jpg" alt="Inception" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=500&q=80'">
+            </div>
+
+            <div class="movie-card">
+                <span class="rank">4</span>
+                <img src="https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg" alt="Top Gun Maverick" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=500&q=80'">
+            </div>
+
+            <div class="movie-card">
+                <span class="rank">5</span>
+                <img src="https://image.tmdb.org/t/p/w500/8UlWHLMpgZm9bx6QYh0NFoq67TZ.jpg" alt="Wonder Woman" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=500&q=80'">
+            </div>
+
+            <div class="movie-card">
+                <span class="rank">6</span>
+                <img src="https://image.tmdb.org/t/p/w500/kOVEVeg59E0wsnXmF9nrh6OmWII.jpg" alt="John Wick" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1513106580091-1d82408b8cd6?w=500&q=80'">
+            </div>
+
+            <div class="movie-card">
+                <span class="rank">7</span>
+                <img src="https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg" alt="Interstellar" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=500&q=80'">
+            </div>
+
+            <div class="movie-card">
+                <span class="rank">8</span>
+                <img src="https://image.tmdb.org/t/p/w500/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg" alt="Avengers" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1518929458119-e5bf444c30f4?w=500&q=80'">
+            </div>
+
+        </div>
+    </div>
+</section>
+<div class="divider"></div>
+
+
+
+    <footer data-animate>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="logo.webp" alt="Logo">
+            </div>
+            <p class="footer-heading">Questions? Call <strong>000-800-919-1694</strong></p>
+            
+            <div class="footer-links-grid">
+                <div class="footer-column">
+                    <a href="404.html">FAQ</a>
+                    <a href="404.html">Help Centre</a>
+                    <a href="404.html">Account</a>
+                    <a href="404.html">Media Centre</a>
+                </div>
+                <div class="footer-column">
+                    <a href="404.html">Investor Relations</a>
+                    <a href="404.html">Jobs</a>
+                    <a href="404.html">Ways to Watch</a>
+                    <a href="404.html">Terms of Use</a>
+                </div>
+                <div class="footer-column">
+                    <a href="404.html">Privacy</a>
+                    <a href="404.html">Cookie Preferences</a>
+                    <a href="404.html">Corporate Information</a>
+                    <a href="404.html">Contact Us</a>
+                </div>
+                <div class="footer-column">
+                    <a href="404.html">Account</a>
+                    <a href="404.html">Redeem Gift Cards</a>
+                    <a href="404.html">Buy Gift Cards</a>
+                    <a href="404.html">Ad Choices</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <select class="footer-language">
+                    <option value="en">English</option>
+                    <option value="hi">हिन्दी</option>
+                </select>
+                <p class="footer-copyright">© 2024 SATCKLY. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

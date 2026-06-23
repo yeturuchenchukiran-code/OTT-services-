@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | STACKLY</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0a;
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.6) 100%);
+            backdrop-filter: blur(10px);
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(229, 9, 20, 0.1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            max-width: 1920px;
+            margin: 0 auto;
+            gap: 30px;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-logo a {
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 40px;
+            width: auto;
+            display: block;
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #e50914 0%, #ff6b6b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+        }
+
+        .nav-dashboard {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            margin-left: auto;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            padding: 8px 12px;
+            background: rgba(229, 9, 20, 0.1);
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .user-profile:hover {
+            background: rgba(229, 9, 20, 0.2);
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #e50914 0%, #ff6b6b 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .user-name {
+            font-size: 12px;
+            display: inline;
+            color: #aaa;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 60px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.95);
+            border: 1px solid rgba(229, 9, 20, 0.2);
+            border-radius: 8px;
+            min-width: 200px;
+            z-index: 1000;
+        }
+
+        .dropdown-menu.active {
+            display: block;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 12px 16px;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(229, 9, 20, 0.1);
+            font-size: 13px;
+        }
+
+        .dropdown-menu a:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-menu a:hover {
+            background: rgba(229, 9, 20, 0.15);
+            color: #e50914;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 65px;
+            width: 250px;
+            height: calc(100vh - 65px);
+            background: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.6) 100%);
+            border-right: 1px solid rgba(229, 9, 20, 0.2);
+            padding: 20px 0;
+            overflow-y: auto;
+            z-index: 50;
+            animation: slideInLeft 0.4s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                transform: translateX(-250px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .sidebar-section {
+            margin-bottom: 20px;
+            padding: 0 15px;
+        }
+
+        .sidebar-title {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #e50914;
+            margin-bottom: 10px;
+            padding: 0 10px;
+            letter-spacing: 1px;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 0;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            color: #aaa;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+            margin-bottom: 5px;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .sidebar-nav a:hover {
+            background: rgba(229, 9, 20, 0.1);
+            color: #fff;
+            border-left-color: #e50914;
+        }
+
+        .sidebar-nav a.active {
+            background: rgba(229, 9, 20, 0.15);
+            color: #e50914;
+            border-left-color: #e50914;
+            font-weight: 600;
+        }
+
+        .sidebar-icon {
+            font-size: 18px;
+            min-width: 20px;
+        }
+
+        /* Toggle Sidebar Button */
+        .sidebar-toggle {
+            display: none;
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #e50914 0%, #ff6b6b 100%);
+            border: none;
+            border-radius: 50%;
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 40;
+            box-shadow: 0 4px 15px rgba(229, 9, 20, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        /* Main Content with Sidebar */
+        .main-wrapper {
+            margin-left: 250px;
+            transition: margin-left 0.3s ease;
+        }
+
+        .main-wrapper.sidebar-collapsed {
+            margin-left: 0;
+        }
+
+        /* Dashboard Layout */
+        .dashboard-container {
+            max-width: 1920px;
+            margin: 0 auto;
+            padding: 40px 5%;
+        }
+
+        .dashboard-header {
+            margin-bottom: 50px;
+            animation: fadeInDown 0.6s ease-out;
+        }
+
+        .dashboard-title {
+            font-size: 40px;
+            font-weight: 900;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #fff 0%, #e50914 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .dashboard-subtitle {
+            font-size: 16px;
+            color: #aaa;
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .dashboard-card {
+            background: linear-gradient(135deg, rgba(229, 9, 20, 0.1) 0%, rgba(255, 107, 107, 0.05) 100%);
+            border: 1px solid rgba(229, 9, 20, 0.2);
+            border-radius: 12px;
+            padding: 30px;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .dashboard-card:nth-child(1) { animation-delay: 0.1s; }
+        .dashboard-card:nth-child(2) { animation-delay: 0.2s; }
+        .dashboard-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .dashboard-card:hover {
+            background: linear-gradient(135deg, rgba(229, 9, 20, 0.15) 0%, rgba(255, 107, 107, 0.1) 100%);
+            border-color: rgba(229, 9, 20, 0.5);
+            transform: translateY(-5px);
+        }
+
+        .card-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .card-value {
+            font-size: 28px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #e50914 0%, #ff6b6b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card-subtitle {
+            font-size: 12px;
+            color: #aaa;
+            margin-top: 5px;
+        }
+
+        /* Sections */
+        .dashboard-section {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: linear-gradient(180deg, #e50914, #ff6b6b);
+            border-radius: 2px;
+        }
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .content-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(229, 9, 20, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .content-card:nth-child(1) { animation-delay: 0.1s; }
+        .content-card:nth-child(2) { animation-delay: 0.15s; }
+        .content-card:nth-child(3) { animation-delay: 0.2s; }
+        .content-card:nth-child(4) { animation-delay: 0.25s; }
+        .content-card:nth-child(5) { animation-delay: 0.3s; }
+        .content-card:nth-child(6) { animation-delay: 0.35s; }
+
+        .content-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(229, 9, 20, 0.4);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(229, 9, 20, 0.2);
+        }
+
+        .content-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            display: block;
+            transition: all 0.3s ease;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .content-card img:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .content-info {
+            padding: 12px;
+        }
+
+        .content-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .content-rating {
+            font-size: 11px;
+            color: #e50914;
+        }
+
+        /* Account Settings */
+        .settings-section {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(229, 9, 20, 0.2);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            animation: fadeInUp 0.6s ease-out 0.4s both;
+        }
+
+        .settings-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(229, 9, 20, 0.1);
+        }
+
+        .settings-row:last-child {
+            border-bottom: none;
+        }
+
+        .settings-label {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .settings-value {
+            font-size: 13px;
+            color: #aaa;
+        }
+
+        .btn-logout {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #e50914 0%, #ff6b6b 100%);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .btn-logout:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(229, 9, 20, 0.4);
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 200px;
+                position: fixed;
+                left: 0;
+                top: 65px;
+                z-index: 200;
+                box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+            }
+
+            .sidebar.mobile-hidden {
+                transform: translateX(-200px);
+            }
+
+            .main-wrapper {
+                margin-left: 0;
+            }
+
+            .sidebar-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .dashboard-container {
+                padding: 20px 5%;
+            }
+
+            .dashboard-title {
+                font-size: 28px;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .user-name {
+                display: inline;
+            }
+
+            .content-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .sidebar {
+                width: 180px;
+            }
+
+            .nav-container {
+                padding: 0 3%;
+                gap: 15px;
+            }
+
+            .dashboard-title {
+                font-size: 24px;
+            }
+        }
+
+        /* Search Results */
+        .search-results {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .search-result-item {
+            padding: 12px 16px;
+            border-bottom: 1px solid rgba(229, 9, 20, 0.1);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .search-result-item:hover {
+            background: rgba(229, 9, 20, 0.15);
+            padding-left: 20px;
+        }
+
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Favorite Button */
+        .favorite-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(229, 9, 20, 0.3);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            transition: all 0.2s ease;
+            z-index: 10;
+        }
+
+        .favorite-btn:hover {
+            background: rgba(229, 9, 20, 0.3);
+            transform: scale(1.1);
+        }
+
+        .favorite-btn.favorited {
+            background: rgba(229, 9, 20, 0.5);
+            color: #ff6b6b;
+        }
+
+        .content-card {
+            position: relative;
+        }
+
+        /* Toast Notifications */
+        .toast {
+            background: rgba(0, 0, 0, 0.95);
+            border: 1px solid rgba(229, 9, 20, 0.3);
+            border-radius: 8px;
+            padding: 16px 20px;
+            color: #fff;
+            font-size: 13px;
+            margin-bottom: 10px;
+            animation: slideIn 0.3s ease-out;
+            box-shadow: 0 4px 20px rgba(229, 9, 20, 0.2);
+        }
+
+        .toast.success {
+            border-color: rgba(34, 197, 94, 0.5);
+            background: rgba(34, 197, 94, 0.1);
+            color: #22c55e;
+        }
+
+        .toast.error {
+            border-color: rgba(220, 38, 38, 0.5);
+            background: rgba(220, 38, 38, 0.1);
+            color: #ff6b6b;
+        }
+
+        .toast.info {
+            border-color: rgba(59, 130, 246, 0.5);
+            background: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+        }
+
+        /* Sign Out Animations */
+        @keyframes fadeOutDown {
+            from {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(50px) scale(0.95);
+            }
+        }
+
+        @keyframes fadeOutUp {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+        }
+
+        @keyframes pageDissolve {
+            from {
+                opacity: 1;
+                filter: blur(0px);
+            }
+            to {
+                opacity: 0;
+                filter: blur(5px);
+            }
+        }
+
+        .logout-active {
+            animation: pageDissolve 0.8s ease-out forwards;
+        }
+
+        .logout-active .dashboard-container {
+            animation: fadeOutDown 0.8s ease-out forwards;
+        }
+
+        .logout-active .navbar {
+            animation: fadeOutUp 0.8s ease-out forwards;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2001;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: rgba(0, 0, 0, 0.95);
+            border: 1px solid rgba(229, 9, 20, 0.2);
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        .modal-header {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: #aaa;
+            font-size: 24px;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .modal-close:hover {
+            color: #fff;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(229, 9, 20, 0.3);
+            border-radius: 6px;
+            color: #fff;
+            font-size: 14px;
+            margin-bottom: 15px;
+            transition: all 0.2s ease;
+        }
+
+        .form-input:focus {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(229, 9, 20, 0.6);
+            outline: none;
+        }
+
+        .modal-btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #e50914 0%, #ff6b6b 100%);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        .modal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(229, 9, 20, 0.4);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">
+                    <img src="logo.webp" alt="STACKLY Logo" class="logo-img">
+                </a>
+                
+            </div>
+            
+            <!-- Search Bar -->
+            <div class="nav-search" style="flex: 1; max-width: 300px; margin: 0 20px;">
+                <input type="text" id="searchInput" placeholder="Search movies & shows..." class="search-input" style="width: 100%; padding: 8px 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(229,9,20,0.3); border-radius: 6px; color: white; font-size: 13px;">
+                <div id="searchResults" class="search-results" style="display: none; position: absolute; top: 100%; left: 0; right: 0; background: rgba(0,0,0,0.95); border: 1px solid rgba(229,9,20,0.2); border-radius: 6px; margin-top: 5px; z-index: 1000; max-height: 300px; overflow-y: auto;"></div>
+            </div>
+
+            <div class="nav-dashboard">
+                <div class="user-profile" onclick="toggleDropdown()">
+                    <div class="user-avatar" id="userInitial">U</div>
+                    <span class="user-name" id="userName">User</span>
+                </div>
+                <div class="dropdown-menu" id="dropdownMenu">
+                    <a href="404.html">Edit Profile</a>
+                    <a href="404.html">Preferences</a>
+                    <a href="404.html">My Watchlist</a>
+                    <a href="404.html" onclick="handleLogout(event)">Sign Out</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <!-- Menu Section -->
+        <div class="sidebar-section">
+            <h3 class="sidebar-title">Menu</h3>
+            <ul class="sidebar-nav">
+                <li><a href="404.html" class="active"><span class="sidebar-icon">🏠</span> Home</a></li>
+                <li><a href="404.html"><span class="sidebar-icon">🔥</span> Trending</a></li>
+                <li><a href="404.html"><span class="sidebar-icon">⭐</span> Watchlist</a></li>
+                <li><a href="404.html"><span class="sidebar-icon">▶️</span> Continue Watching</a></li>
+            </ul>
+        </div>
+
+        <!-- Categories Section -->
+        <div class="sidebar-section">
+            <h3 class="sidebar-title">Categories</h3>
+            <ul class="sidebar-nav">
+                <li><a href="404.html"><span class="sidebar-icon">🎬</span> Movies</a></li>
+                <li><a href="404.html"><span class="sidebar-icon">📺</span> TV Series</a></li>
+                <li><a href="404.html"><span class="sidebar-icon">💥</span> Action</a></li>
+                <li><a href="404.html"><span class="sidebar-icon">😂</span> Comedy</a></li>
+                <li><a href="404.html"><span class="sidebar-icon">🎭</span> Drama</a></li>
+                <li><a href="404.html"><span class="sidebar-icon">😱</span> Thriller</a></li>
+                <li><a href="404.html"><span class="sidebar-icon">🚀</span> Sci-Fi</a></li>
+                <li><a href="404.html"><span class="sidebar-icon">💕</span> Romance</a></li>
+            </ul>
+        </div>
+
+        <!-- Quick Links Section -->
+        <div class="sidebar-section">
+            <h3 class="sidebar-title">My Account</h3>
+            <ul class="sidebar-nav">
+                <li><a href="404.html"><span class="sidebar-icon">👤</span> Profile</a></li>
+                <li><a href="404.html"><span class="sidebar-icon">⚙️</span> Settings</a></li>
+                <li><a href="404.html" onclick="handleLogout(event)"><span class="sidebar-icon">🚪</span> Sign Out</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-wrapper" id="mainWrapper">
+        <!-- Notifications Container -->
+        <div id="notificationContainer" style="position: fixed; top: 80px; right: 20px; z-index: 2000;"></div>
+
+        <!-- Dashboard Container -->
+        <div class="dashboard-container">
+        <!-- Header -->
+        <div class="dashboard-header">
+            <h1 class="dashboard-title">Welcome back, <span id="greetName">User</span>! 👋</h1>
+            <p class="dashboard-subtitle">Continue watching and discover new content</p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="dashboard-grid">
+            <div class="dashboard-card">
+                <div class="card-icon">📺</div>
+                <div class="card-title">Watch Time</div>
+                <div class="card-value">42h</div>
+                <div class="card-subtitle">This month</div>
+            </div>
+            <div class="dashboard-card">
+                <div class="card-icon">⭐</div>
+                <div class="card-title">Favorites</div>
+                <div class="card-value">18</div>
+                <div class="card-subtitle">Saved items</div>
+            </div>
+            <div class="dashboard-card">
+                <div class="card-icon">🎯</div>
+                <div class="card-title">Watching</div>
+                <div class="card-value">5</div>
+                <div class="card-subtitle">Active shows</div>
+            </div>
+        </div>
+
+        <!-- Continue Watching -->
+       <!-- Continue Watching -->
+<div class="dashboard-section">
+    <h2 class="section-title">Continue Watching</h2>
+    <div class="content-grid">
+
+        <div class="content-card">
+            <img src="https://image.tmdb.org/t/p/w500/x2LSRK2Cm7MZhjluni1msVJ3wDF.jpg" alt="Stranger Things" loading="lazy">
+            <div class="content-info">
+                <div class="content-title">Stranger Things</div>
+                <div class="content-rating">⭐ 8.7/10</div>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <img src="https://image.tmdb.org/t/p/w500/7D430eqZj8y3oVkLFfsWXGRcpEG.jpg" alt="The Crown" loading="lazy">
+            <div class="content-info">
+                <div class="content-title">The Crown</div>
+                <div class="content-rating">⭐ 8.6/10</div>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <img src="https://image.tmdb.org/t/p/w500/luoKpgVwi1E5nQsi7W0UuKHu2Rq.jpg" alt="Bridgerton" loading="lazy">
+            <div class="content-info">
+                <div class="content-title">Bridgerton</div>
+                <div class="content-rating">⭐ 8.2/10</div>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <img src="https://image.tmdb.org/t/p/w500/9PFonBhy4cQy7Jz20NpMygczOkv.jpg" alt="Wednesday" loading="lazy">
+            <div class="content-info">
+                <div class="content-title">Wednesday</div>
+                <div class="content-rating">⭐ 8.1/10</div>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500&h=300&fit=crop" alt="Ozark" loading="lazy">
+            <div class="content-info">
+                <div class="content-title">Ozark</div>
+                <div class="content-rating">⭐ 8.5/10</div>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <img src="https://image.tmdb.org/t/p/w500/ztkUQFLlC19CCMYHW9o1zWhJRNq.jpg" alt="Breaking Bad" loading="lazy">
+            <div class="content-info">
+                <div class="content-title">Breaking Bad</div>
+                <div class="content-rating">⭐ 9.5/10</div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Recommended For You -->
+<div class="dashboard-section">
+    <h2 class="section-title">Recommended For You</h2>
+    <div class="content-grid">
+
+        <div class="content-card">
+            <img src="https://image.tmdb.org/t/p/w500/7vjaCdMw15FEbXyLQTVa04URsPm.jpg" alt="The Witcher" loading="lazy">
+            <div class="content-info">
+                <div class="content-title">The Witcher</div>
+                <div class="content-rating">⭐ 8.0/10</div>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <img src="https://image.tmdb.org/t/p/w500/vUUqzWa2LnHIVqkaKVlVGkVcZIW.jpg" alt="Peaky Blinders" loading="lazy">
+            <div class="content-info">
+                <div class="content-title">Peaky Blinders</div>
+                <div class="content-rating">⭐ 8.8/10</div>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <img src="https://image.tmdb.org/t/p/w500/hlLXt2tOPT6RRnjiUmoxyG1LTFi.jpg" alt="Chernobyl" loading="lazy">
+            <div class="content-info">
+                <div class="content-title">Chernobyl</div>
+                <div class="content-rating">⭐ 9.3/10</div>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <img src="https://image.tmdb.org/t/p/w500/uKvVjHNqB5VmOrdxqAt2F7J78ED.jpg" alt="The Last of Us" loading="lazy">
+            <div class="content-info">
+                <div class="content-title">The Last of Us</div>
+                <div class="content-rating">⭐ 8.8/10</div>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <img src="https://image.tmdb.org/t/p/w500/7HW47XbkNQ5fiwQFYGWdw9gs144.jpg" alt="Succession" loading="lazy">
+            <div class="content-info">
+                <div class="content-title">Succession</div>
+                <div class="content-rating">⭐ 8.9/10</div>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <img src="https://image.tmdb.org/t/p/w500/cuV2O5ZyDLHSOWzg3nLVljp1ubw.jpg" alt="True Detective" loading="lazy">
+            <div class="content-info">
+                <div class="content-title">True Detective</div>
+                <div class="content-rating">⭐ 8.9/10</div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+        <!-- Account Settings -->
+        <div class="dashboard-section">
+            <h2 class="section-title">Account Settings</h2>
+            <div class="settings-section">
+                <div class="settings-row">
+                    <span class="settings-label">Email Address</span>
+                    <span class="settings-value" id="settingsEmail">user@email.com</span>
+                </div>
+                <div class="settings-row">
+                    <span class="settings-label">Membership Plan</span>
+                    <span class="settings-value">Premium</span>
+                </div>
+                <div class="settings-row">
+                    <span class="settings-label">Renewal Date</span>
+                    <span class="settings-value">Feb 28, 2025</span>
+                </div>
+                <div class="settings-row">
+                    <span class="settings-label">Devices Connected</span>
+                    <span class="settings-value">3 devices</span>
+                </div>
+                <button class="btn-logout" onclick="handleLogout(event)">Sign Out</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span>Edit Profile</span>
+                <button class="modal-close" onclick="closeModal('profileModal')">×</button>
+            </div>
+            <form onsubmit="saveProfile(event)">
+                <label style="display: block; margin-bottom: 8px; color: #aaa; font-size: 12px;">Email</label>
+                <input type="email" id="profileEmail" class="form-input" readonly>
+                
+                <label style="display: block; margin-bottom: 8px; color: #aaa; font-size: 12px; margin-top: 15px;">Display Name</label>
+                <input type="text" id="profileName" class="form-input" placeholder="Your name">
+                
+                <label style="display: block; margin-bottom: 8px; color: #aaa; font-size: 12px; margin-top: 15px;">Phone</label>
+                <input type="tel" id="profilePhone" class="form-input" placeholder="Your phone number">
+                
+                <label style="display: block; margin-bottom: 8px; color: #aaa; font-size: 12px; margin-top: 15px;">
+                    <input type="checkbox" id="profileNotifications" checked style="margin-right: 8px;">
+                    <span>Receive notifications</span>
+                </label>
+                
+                <button type="submit" class="modal-btn" style="margin-top: 20px;">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span>Preferences</span>
+                <button class="modal-close" onclick="closeModal('settingsModal')">×</button>
+            </div>
+            <div style="color: #aaa;">
+                <div style="padding: 15px 0; border-bottom: 1px solid rgba(229, 9, 20, 0.1);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <label>Video Quality</label>
+                        <select style="background: rgba(255,255,255,0.05); color: white; border: 1px solid rgba(229,9,20,0.3); padding: 6px 12px; border-radius: 4px; font-size: 12px;">
+                            <option>Auto</option>
+                            <option>HD</option>
+                            <option>FHD</option>
+                            <option>4K</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="padding: 15px 0; border-bottom: 1px solid rgba(229, 9, 20, 0.1);">
+                    <label>
+                        <input type="checkbox" checked>
+                        <span style="margin-left: 8px;">Auto-play next episode</span>
+                    </label>
+                </div>
+                <div style="padding: 15px 0; border-bottom: 1px solid rgba(229, 9, 20, 0.1);">
+                    <label>
+                        <input type="checkbox" checked>
+                        <span style="margin-left: 8px;">Show recommendations</span>
+                    </label>
+                </div>
+                <div style="padding: 15px 0;">
+                    <label>
+                        <input type="checkbox" checked>
+                        <span style="margin-left: 8px;">Enable subtitles</span>
+                    </label>
+                </div>
+            </div>
+            <button onclick="closeModal('settingsModal'); showNotification('Settings saved!', 'success');" class="modal-btn" style="margin-top: 20px;">Close</button>
+        </div>
+    </div>
+
+    <!-- Watchlist Modal -->
+    <div id="watchlistModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span>My Watchlist</span>
+                <button class="modal-close" onclick="closeModal('watchlistModal')">×</button>
+            </div>
+            <div id="watchlistContent" style="max-height: 400px; overflow-y: auto;">
+                <p style="color: #aaa; text-align: center; padding: 20px;">Your watchlist is empty</p>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <script>
+        // ====== DATA MANAGEMENT ======
+        const contentDatabase = {
+            'Stranger Things': { rating: '8.7/10', type: 'Series' },
+            'The Crown': { rating: '8.6/10', type: 'Series' },
+            'Bridgerton': { rating: '8.2/10', type: 'Series' },
+            'Wednesday': { rating: '8.1/10', type: 'Series' },
+            'Ozark': { rating: '8.5/10', type: 'Series' },
+            'Breaking Bad': { rating: '9.5/10', type: 'Series' },
+            'The Witcher': { rating: '8.0/10', type: 'Series' },
+            'Peaky Blinders': { rating: '8.8/10', type: 'Series' },
+            'Chernobyl': { rating: '9.3/10', type: 'Series' },
+            'The Last of Us': { rating: '8.8/10', type: 'Series' },
+            'Succession': { rating: '8.9/10', type: 'Series' },
+            'True Detective': { rating: '8.9/10', type: 'Series' }
+        };
+
+        // ====== SIDEBAR NAVIGATION ======
+        function navigateTo(page, event) {
+            event.preventDefault();
+            
+            // Update active link
+            const sidebarLinks = document.querySelectorAll('.sidebar-nav a');
+            sidebarLinks.forEach(link => link.classList.remove('active'));
+            event.target.closest('a').classList.add('active');
+            
+            switch(page) {
+                case 'home':
+                    showNotification('Loading Home...', 'info');
+                    break;
+                case 'trending':
+                    showNotification('Loading Trending Content...', 'info');
+                    break;
+                case 'watchlist':
+                    openModal('watchlistModal');
+                    break;
+                case 'continue':
+                    showNotification('Loading Continue Watching...', 'info');
+                    break;
+                default:
+                    showNotification(`Navigating to ${page}...`, 'info');
+            }
+        }
+
+        function filterByCategory(category, event) {
+            event.preventDefault();
+            
+            // Update active link
+            const sidebarLinks = document.querySelectorAll('.sidebar-nav a');
+            sidebarLinks.forEach(link => link.classList.remove('active'));
+            event.target.closest('a').classList.add('active');
+            
+            const categoryNames = {
+                'movies': 'Movies',
+                'series': 'TV Series',
+                'action': 'Action',
+                'comedy': 'Comedy',
+                'drama': 'Drama',
+                'thriller': 'Thriller',
+                'scifi': 'Sci-Fi',
+                'romance': 'Romance'
+            };
+            
+            showNotification(`Showing ${categoryNames[category] || category}...`, 'info');
+        }
+
+        function openProfile(event) {
+            event.preventDefault();
+            openModal('profileModal');
+        }
+
+        function openSettings(event) {
+            event.preventDefault();
+            showNotification('Settings page coming soon!', 'info');
+        }
+
+        function viewWatchlist(event) {
+            if (event) event.preventDefault();
+            openModal('watchlistModal');
+        }
+
+        function handleLogout(event) {
+            if (event) event.preventDefault();
+            
+            // Confirmation dialog
+            if (!confirm('Are you sure you want to sign out?')) {
+                return;
+            }
+            
+            // Clear user session
+            localStorage.removeItem('loggedInUser');
+            localStorage.removeItem('userProfile');
+            
+            // Add logout animation
+            const body = document.body;
+            body.classList.add('logout-active');
+            
+            // Show notification
+            showNotification('Signing out...', 'info', 800);
+            
+            // Redirect after animation
+            setTimeout(() => {
+                window.location.href = 'signin.html';
+            }, 800);
+        }
+
+        // ====== NOTIFICATION SYSTEM ======
+        function showNotification(message, type = 'info', duration = 3000) {
+            const container = document.getElementById('notificationContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideOut 0.3s ease-out forwards';
+                setTimeout(() => toast.remove(), 300);
+            }, duration);
+        }
+
+        // ====== FAVORITES SYSTEM ======
+        function initializeFavorites() {
+            const favorites = JSON.parse(localStorage.getItem('userFavorites')) || [];
+            const favoriteButtons = document.querySelectorAll('.favorite-btn');
+            favoriteButtons.forEach(btn => {
+                const contentTitle = btn.dataset.title;
+                if (favorites.includes(contentTitle)) {
+                    btn.classList.add('favorited');
+                    btn.textContent = '❤️';
+                }
+            });
+        }
+
+        function toggleFavorite(event, title) {
+            event.stopPropagation();
+            const btn = event.target;
+            let favorites = JSON.parse(localStorage.getItem('userFavorites')) || [];
+            
+            if (btn.classList.contains('favorited')) {
+                favorites = favorites.filter(f => f !== title);
+                btn.classList.remove('favorited');
+                btn.textContent = '🤍';
+                showNotification(`Removed from favorites`, 'info');
+            } else {
+                favorites.push(title);
+                btn.classList.add('favorited');
+                btn.textContent = '❤️';
+                showNotification(`Added to favorites!`, 'success');
+            }
+            
+            localStorage.setItem('userFavorites', JSON.stringify(favorites));
+        }
+
+        // ====== SEARCH FUNCTIONALITY ======
+        function initializeSearch() {
+            const searchInput = document.getElementById('searchInput');
+            const searchResults = document.getElementById('searchResults');
+
+            searchInput.addEventListener('input', function(e) {
+                const query = this.value.toLowerCase();
+                
+                if (query.length === 0) {
+                    searchResults.style.display = 'none';
+                    return;
+                }
+
+                const results = Object.keys(contentDatabase).filter(title =>
+                    title.toLowerCase().includes(query)
+                );
+
+                if (results.length === 0) {
+                    searchResults.innerHTML = '<div style="padding: 12px 16px; color: #aaa;">No results found</div>';
+                } else {
+                    searchResults.innerHTML = results.map(title => `
+                        <div class="search-result-item" onclick="jumpToContent('${title}')">
+                            <strong>${title}</strong>
+                            <span style="color: #888; font-size: 12px; margin-left: 8px;">${contentDatabase[title].type}</span>
+                        </div>
+                    `).join('');
+                }
+                
+                searchResults.style.display = 'block';
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                    searchResults.style.display = 'none';
+                }
+            });
+        }
+
+        function jumpToContent(title) {
+            document.getElementById('searchResults').style.display = 'none';
+            document.getElementById('searchInput').value = '';
+            showNotification(`Playing "${title}"...`, 'info');
+        }
+
+        // ====== MODAL MANAGEMENT ======
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function editProfile(event) {
+            event.preventDefault();
+            const userData = JSON.parse(localStorage.getItem('loggedInUser')) || {};
+            const userProfile = JSON.parse(localStorage.getItem('userProfile')) || {};
+            
+            document.getElementById('profileEmail').value = userData.email || '';
+            document.getElementById('profileName').value = userProfile.name || '';
+            document.getElementById('profilePhone').value = userProfile.phone || '';
+            
+            openModal('profileModal');
+        }
+
+        function saveProfile(event) {
+            event.preventDefault();
+            
+            const userProfile = {
+                name: document.getElementById('profileName').value,
+                phone: document.getElementById('profilePhone').value,
+                notifications: document.getElementById('profileNotifications').checked
+            };
+            
+            localStorage.setItem('userProfile', JSON.stringify(userProfile));
+            closeModal('profileModal');
+            
+            // Update display name
+            const displayName = userProfile.name || document.getElementById('userName').textContent;
+            document.getElementById('userName').textContent = displayName;
+            
+            showNotification('Profile updated successfully!', 'success');
+        }
+
+        function openSettings(event) {
+            event.preventDefault();
+            openModal('settingsModal');
+        }
+
+        function viewWatchlist(event) {
+            event.preventDefault();
+            const favorites = JSON.parse(localStorage.getItem('userFavorites')) || [];
+            const watchlistContent = document.getElementById('watchlistContent');
+            
+            if (favorites.length === 0) {
+                watchlistContent.innerHTML = '<p style="color: #aaa; text-align: center; padding: 20px;">Your watchlist is empty</p>';
+            } else {
+                watchlistContent.innerHTML = favorites.map(title => `
+                    <div style="padding: 12px; border-bottom: 1px solid rgba(229, 9, 20, 0.1); display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <strong>${title}</strong>
+                            <div style="font-size: 12px; color: #aaa; margin-top: 4px;">${contentDatabase[title]?.rating || 'N/A'}</div>
+                        </div>
+                        <button onclick="removeFavorite('${title}')" style="background: rgba(220, 38, 38, 0.2); border: 1px solid rgba(220, 38, 38, 0.5); color: #ff6b6b; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; transition: all 0.2s ease;" onmouseover="this.style.background='rgba(220, 38, 38, 0.3)'" onmouseout="this.style.background='rgba(220, 38, 38, 0.2)'">Remove</button>
+                    </div>
+                `).join('');
+            }
+            
+            openModal('watchlistModal');
+        }
+
+        function removeFavorite(title) {
+            let favorites = JSON.parse(localStorage.getItem('userFavorites')) || [];
+            favorites = favorites.filter(f => f !== title);
+            localStorage.setItem('userFavorites', JSON.stringify(favorites));
+            viewWatchlist({ preventDefault: () => {} }); // Refresh list
+            showNotification(`Removed from watchlist`, 'info');
+        }
+
+        // ====== DROPDOWN MENU ======
+        function toggleDropdown() {
+            const menu = document.getElementById('dropdownMenu');
+            menu.classList.toggle('active');
+        }
+
+        document.addEventListener('click', (e) => {
+            const userProfile = document.querySelector('.user-profile');
+            const dropdown = document.getElementById('dropdownMenu');
+            if (!userProfile || !userProfile.contains(e.target)) {
+                if (dropdown) {
+                    dropdown.classList.remove('active');
+                }
+            }
+        });
+
+        // ====== INITIALIZATION ======
+        window.addEventListener('load', () => {
+            const loggedIn = localStorage.getItem('loggedInUser');
+            if (!loggedIn) {
+                window.location.href = 'signin.html';
+                return;
+            }
+
+            const userData = JSON.parse(loggedIn);
+            const userProfile = JSON.parse(localStorage.getItem('userProfile')) || {};
+            const email = userData.email;
+            const initial = email.charAt(0).toUpperCase();
+            const displayName = userProfile.name ? userProfile.name.split(' ')[0] : email.split('@')[0];
+
+            // Update UI with user data
+            document.getElementById('userInitial').textContent = initial;
+            document.getElementById('userName').textContent = displayName;
+            document.getElementById('greetName').textContent = displayName;
+            document.getElementById('settingsEmail').textContent = email;
+
+            // Initialize features
+            initializeSearch();
+            initializeFavorites();
+            addFavoriteButtons();
+            
+            showNotification(`Welcome back, ${displayName}! 👋`, 'info', 2000);
+        });
+
+        // ====== ADD FAVORITE BUTTONS TO CONTENT CARDS ======
+        function addFavoriteButtons() {
+            setTimeout(() => {
+                const contentCards = document.querySelectorAll('.content-card');
+                contentCards.forEach(card => {
+                    if (!card.querySelector('.favorite-btn')) {
+                        const title = card.querySelector('.content-title')?.textContent || 'Unknown';
+                        const btn = document.createElement('button');
+                        btn.className = 'favorite-btn';
+                        btn.dataset.title = title;
+                        btn.textContent = '🤍';
+                        btn.type = 'button';
+                        btn.onclick = (e) => toggleFavorite(e, title);
+                        card.style.position = 'relative';
+                        card.appendChild(btn);
+                    }
+                });
+                initializeFavorites();
+            }, 500);
+        }
+
+        // ====== CLOSE MODALS ON ESC KEY ======
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal.active').forEach(modal => {
+                    modal.classList.remove('active');
+                });
+            }
+        });
+
+        // ====== IMAGE LOADING ======
+        window.addEventListener('load', () => {
+            const images = document.querySelectorAll('.content-card img');
+            
+            images.forEach(img => {
+                img.loading = 'lazy';
+                
+                img.addEventListener('error', function() {
+                    console.log(`Image failed to load: ${this.src}`);
+                    this.style.background = 'linear-gradient(135deg, #e50914 0%, #ff6b6b 100%)';
+                    this.style.opacity = '0.5';
+                });
+                
+                img.addEventListener('load', function() {
+                    this.style.opacity = '1';
+                    this.classList.add('loaded');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
